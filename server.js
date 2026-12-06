@@ -84,7 +84,11 @@ app.post('/api/book', async (req, res) => {
             : new Date(barberQueue[barberQueue.length - 1].time.getTime() + 30 * 60 * 1000);
 
         const queueNumber = barberQueue.length + 1;
-        const formattedTime = bookingDate.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        const formattedTime = bookingDate.toLocaleTimeString('ar-EG', {
+            timeZone: 'Africa/Cairo',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
         const bookingId = Date.now();
         const domainUrl = `${req.protocol}://${req.get('host')}`;
 
