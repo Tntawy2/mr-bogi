@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const BARBERS = {
-    'معتز': '201002374825@s.whatsapp.net',
+    'معتز': '201021128559@s.whatsapp.net',
     'بوجي': '201007406310@s.whatsapp.net'
 };
 const ADMIN_PASSWORD = '1234';
