@@ -254,3 +254,315 @@
             background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.65), transparent);
         }
 
+        .section-label { font-size: 13px; font-weight: 800; color: var(--silver-bright); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+        .barbers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 16px; }
+        .barber-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(203, 213, 225, 0.22);
+            border-radius: 18px;
+            padding: 13px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .barber-card:hover { border-color: #F8FAFC; transform: translateY(-2px); }
+        .barber-card.active {
+            background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 50%, #94A3B8 100%);
+            color: #04050A;
+            border-color: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(226, 232, 240, 0.35);
+        }
+        .barber-card.active .b-role { color: #1e293b; }
+        .b-avatar { font-size: 26px; display: block; margin-bottom: 3px; }
+        .b-name { font-size: 16px; font-weight: 900; }
+        .b-role { font-size: 11px; color: #94a3b8; font-weight: 700; }
+
+        .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .srv-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(203, 213, 225, 0.18);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .srv-card:hover { border-color: #E2E8F0; transform: translateY(-2px); }
+        .srv-card.active {
+            background: linear-gradient(145deg, rgba(248, 250, 252, 0.2), rgba(148, 163, 184, 0.1));
+            border: 1.5px solid #F8FAFC;
+            box-shadow: 0 6px 18px rgba(226, 232, 240, 0.15);
+        }
+        .srv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .srv-tag { font-size: 10px; background: #F8FAFC; color: #04050A; padding: 2px 7px; border-radius: 10px; font-weight: 900; }
+        .srv-name { font-size: 14px; font-weight: 800; color: #fff; }
+        .srv-desc { font-size: 11px; color: #94a3b8; }
+
+        .field { margin-bottom: 13px; }
+        .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 700; }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 14px;
+            border: 1px solid rgba(203, 213, 225, 0.28);
+            background: rgba(6, 8, 14, 0.92);
+            color: #fff;
+            font-family: 'Cairo';
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        input:focus { outline: none; border-color: #F8FAFC; box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.18); }
+
+        .cta-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 50%, #94A3B8 100%);
+            color: #04050A;
+            font-family: 'Cairo';
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(226, 232, 240, 0.32);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transform: skewX(-25deg);
+            animation: btnSweep 3.2s infinite;
+        }
+
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2, 3, 7, 0.9); backdrop-filter: blur(10px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-card { background: #0B0E17; border: 1.5px solid var(--platinum); border-radius: 24px; padding: 26px; width: 100%; max-width: 410px; text-align: center; box-shadow: 0 0 50px rgba(226, 232, 240, 0.22); animation: zoomIn 0.25s ease; }
+        @keyframes zoomIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .quote-box { font-family: 'Amiri', serif; font-size: 21px; line-height: 1.7; color: #F8FAFC; margin: 15px 0; padding: 14px; background: rgba(226, 232, 240, 0.07); border-radius: 14px; border: 1px dashed rgba(226, 232, 240, 0.4); }
+        #admin-panel { display: none; width: 100%; max-width: 490px; background: var(--glass); border: 1.5px solid var(--platinum); border-radius: 24px; padding: 22px; backdrop-filter: blur(18px); }
+        .b-row { background: rgba(255,255,255,0.04); border: 1px solid rgba(203, 213, 225, 0.25); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-ok { background: #10b981; color: #fff; border: none; padding: 7px 12px; border-radius: 9px; cursor: pointer; font-family: 'Cairo'; font-weight: bold; }
+        .btn-no { background: #ef4444; color: #fff; border: none; padding: 7px 12px; border-radius: 9px; cursor: pointer; font-family: 'Cairo'; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <canvas id="nightSkyCanvas"></canvas>
+    <div class="night-moon"></div>
+
+    <section id="welcome-screen">
+        <div class="hero-top">
+            <div class="tamayoz-banner">✨ هُنَا التَّمَيُّز ✨</div><br>
+            <div class="hero-brand-pill">👑 صالون مستر بوجي | بوجي &amp; معتز ✂️</div>
+        </div>
+        <div class="hero-bottom">
+            <button type="button" class="enter-btn" onclick="enterSalon()">
+                <span>✂️</span>
+                <span>اتْفَضَّل يَا رَيِّس</span>
+                <span>✂️</span>
+            </button>
+        </div>
+    </section>
+
+    <div id="app-wrapper">
+        <nav class="navbar">
+            <div class="status-pill"><span class="dot"></span>NIGHT VIP</div>
+            <div class="nav-actions">
+                <button type="button" class="nav-btn" onclick="backToWelcome()">🏠 الواجهة</button>
+                <button type="button" class="nav-btn" onclick="openQR()">📲 الباركود</button>
+                <button type="button" class="nav-btn" onclick="openAdminModal()">🔐 الإدارة</button>
+            </div>
+        </nav>
+
+        <main class="studio-card" id="client-card">
+            <svg class="arch-corner ac-tr" viewBox="0 0 70 70" fill="none"><path d="M68 2H22L2 22V68" stroke="#E2E8F0" stroke-width="2"/><path d="M60 10H26L10 26V60" stroke="#94A3B8" stroke-width="1"/><path d="M52 18H30L18 30V52" stroke="#F8FAFC" stroke-width="0.8" stroke-dasharray="3 3"/><polygon points="18,10 22,14 18,18 14,14" fill="#F8FAFC"/></svg>
+            <svg class="arch-corner ac-tl" viewBox="0 0 70 70" fill="none"><path d="M68 2H22L2 22V68" stroke="#E2E8F0" stroke-width="2"/><path d="M60 10H26L10 26V60" stroke="#94A3B8" stroke-width="1"/><path d="M52 18H30L18 30V52" stroke="#F8FAFC" stroke-width="0.8" stroke-dasharray="3 3"/><polygon points="18,10 22,14 18,18 14,14" fill="#F8FAFC"/></svg>
+            <svg class="arch-corner ac-br" viewBox="0 0 70 70" fill="none"><path d="M68 2H22L2 22V68" stroke="#E2E8F0" stroke-width="2"/><path d="M60 10H26L10 26V60" stroke="#94A3B8" stroke-width="1"/><path d="M52 18H30L18 30V52" stroke="#F8FAFC" stroke-width="0.8" stroke-dasharray="3 3"/><polygon points="18,10 22,14 18,18 14,14" fill="#F8FAFC"/></svg>
+            <svg class="arch-corner ac-bl" viewBox="0 0 70 70" fill="none"><path d="M68 2H22L2 22V68" stroke="#E2E8F0" stroke-width="2"/><path d="M60 10H26L10 26V60" stroke="#94A3B8" stroke-width="1"/><path d="M52 18H30L18 30V52" stroke="#F8FAFC" stroke-width="0.8" stroke-dasharray="3 3"/><polygon points="18,10 22,14 18,18 14,14" fill="#F8FAFC"/></svg>
+
+            <header class="brand-header">
+                <div class="emblem-wrap">
+                    <svg viewBox="0 0 140 140" width="96" height="96" xmlns="http://w3.org">
+                        <defs>
+                            <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="50%" stop-color="#CBD5E1"/>
+                                <stop offset="100%" stop-color="#64748B"/>
+                            </linearGradient>
+                            <linearGradient id="darkPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1E293B"/>
+                                <stop offset="100%" stop-color="#060811"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="70,16 116,42 116,96 70,124 24,96 24,42" fill="url(#darkPlate)" stroke="url(#silverGrad)" stroke-width="3"/>
+                        <polygon points="70,23 109,46 109,92 70,117 31,92 31,46" fill="none" stroke="url(#silverGrad)" stroke-width="0.9" stroke-opacity="0.6"/>
+                        <path d="M52 18 L58 8 L70 15 L82 8 L88 18 Z" fill="url(#silverGrad)"/>
+                        <text x="70" y="76" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="900" font-size="29" fill="url(#silverGrad)" letter-spacing="1">B&amp;M</text>
+                        <g stroke="url(#silverGrad)" stroke-width="2" stroke-linecap="round">
+                            <line x1="52" y1="88" x2="88" y2="102"/>
+                            <line x1="88" y1="88" x2="52" y2="102"/>
+                            <circle cx="49" cy="87" r="3.5" fill="none"/>
+                            <circle cx="91" cy="87" r="3.5" fill="none"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="brand-en">MR. BOGI &amp; MOATAZ</div>
+                <h1 class="brand-title">صالون مستر بوجي</h1>
+                <p class="brand-sub">إدارة <span>كابتن بوجي</span> &amp; <span>كابتن معتز</span> — هنا التمييز ✂️</p>
+                <div class="silver-divider">✦ ✂ ✦</div>
+            </header>
+
+            <form id="bookingForm">
+                <div class="section-label"><span>👨‍🎨 اختر الحلاق</span><span style="font-size:11px; color:#94a3b8;">يصله إشعار فوري</span></div>
+                <input type="hidden" id="barberName" value="بوجي">
+                <div class="barbers-grid">
+                    <div class="barber-card active" onclick="pickBarber(this, 'بوجي')">
+                        <span class="b-avatar">👑</span>
+                        <div class="b-name">كابتن بوجي</div>
+                        <div class="b-role">ماستر ستايلست</div>
+                    </div>
+                    <div class="barber-card" onclick="pickBarber(this, 'معتز')">
+                        <span class="b-avatar">✂️</span>
+                        <div class="b-name">كابتن معتز</div>
+                        <div class="b-role">خبير قص وتدريج</div>
+                    </div>
+                </div>
+
+                <div class="field"><label>👤 اسمك الكريم</label><input type="text" id="clientName" placeholder="اكتب اسمك هنا..." required></div>
+                <div class="field"><label>📱 رقم الواتساب (لإرسال إشعار دورك)</label><input type="tel" id="clientPhone" placeholder="010xxxxxxxx" required></div>
+
+                <div class="section-label"><span>💈 اختر الخدمة</span></div>
+                <input type="hidden" id="serviceType" value="باكدج VIP (شعر + دقن + ماسك) 👑">
+                <div class="services-grid">
+                    <div class="srv-card" onclick="pickSrv(this, 'حلاقة شعر كلاسيك/مودرن ✂️')"><div class="srv-top"><span>✂️</span></div><div class="srv-name">حلاقة شعر</div><div class="srv-desc">قص وتدريج احترافي</div></div>
+                    <div class="srv-card" onclick="pickSrv(this, 'تحديد دقن واستشوار 🪒')"><div class="srv-top"><span>🪒</span></div><div class="srv-name">تحديد دقن</div><div class="srv-desc">رسم وتنعيم بالبخار</div></div>
+                    <div class="srv-card active" onclick="pickSrv(this, 'باكدج VIP (شعر + دقن + ماسك) 👑')"><div class="srv-top"><span>👑</span><span class="srv-tag">VIP</span></div><div class="srv-name">باكدج VIP</div><div class="srv-desc">شعر + دقن + تنظيف بشرة</div></div>
+                    <div class="srv-card" onclick="pickSrv(this, 'عناية بالبشرة وبروتين ✨')"><div class="srv-top"><span>✨</span></div><div class="srv-name">عناية وبشرة</div><div class="srv-desc">ماسك فضي واستشوار</div></div>
+                </div>
+
+                <button type="submit" class="cta-btn" id="submitBtn">⚡ احجز دورك الآن</button>
+            </form>
+        </main>
+
+        <section id="admin-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h2 style="color:#F8FAFC; font-size:18px;">👑 إدارة حجوزات الصالون</h2>
+                <button type="button" class="nav-btn" onclick="closeAdmin()">رجوع</button>
+            </div>
+            <div id="bookings-list"></div>
+        </section>
+    </div>
+
+    <div class="modal-bg" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+    <script>
+        (function initNightSky() {
+            const canvas = document.getElementById('nightSkyCanvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                stars = Array.from({ length: 85 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.004,
+                    drift: Math.random() * 0.15 + 0.03
+                }));
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let s of stars) {
+                    s.alpha += s.speed;
+                    if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+                    s.y -= s.drift;
+                    if (s.y < 0) s.y = canvas.height;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(241, 245, 249, ${s.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        function enterSalon() { document.getElementById('welcome-screen').classList.add('hide'); }
+        function backToWelcome() { document.getElementById('welcome-screen').classList.remove('hide'); }
+
+        function showModal(html) { document.getElementById('modalBody').innerHTML = html; document.getElementById('modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        function pickBarber(el, name) { document.querySelectorAll('.barber-card').forEach(c => c.classList.remove('active')); el.classList.add('active'); document.getElementById('barberName').value = name; }
+        function pickSrv(el, name) { document.querySelectorAll('.srv-card').forEach(c => c.classList.remove('active')); el.classList.add('active'); document.getElementById('serviceType').value = name; }
+
+        async function openQR() {
+            const url = window.location.origin;
+            showModal(`<h3 style="color:#F8FAFC; margin-bottom:8px;">📲 باركود صالون بوجي ومعتز</h3><div id="qrCanvas" style="background:#fff; padding:12px; border-radius:16px; display:inline-block; margin:10px 0; color:#000; font-weight:bold;">⏳ جاري التوليد...</div><p style="color:#CBD5E1; font-size:12px; word-break:break-all; margin:8px 0; direction:ltr;">${url}</p><div style="display:flex; gap:8px; justify-content:center; margin-top:10px;"><button type="button" class="nav-btn" onclick="navigator.clipboard.writeText('${url}'); alert('✅ تم نسخ الرابط!')">📋 نسخ الرابط</button><button type="button" class="cta-btn" style="padding:8px 20px; width:auto; margin:0; font-size:14px;" onclick="closeModal()">إغلاق</button></div>`);
+            const res = await fetch('/api/qr?url=' + encodeURIComponent(url));
+            const data = await res.json();
+            document.getElementById("qrCanvas").innerHTML = `<img src="${data.qr}" style="display:block; width:190px; height:190px;">`;
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const service = document.getElementById('serviceType').value;
+            const barber = document.getElementById('barberName').value;
+            btn.innerText = '⏳ جاري تأكيد دورك...'; btn.disabled = true;
+
+            fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, service, barber }) })
+            .then(res => res.json())
+            .then(data => {
+                btn.innerText = '⚡ احجز دورك الآن'; btn.disabled = false;
+                if (data.success) {
+                    showModal(`<h2 style="color:#38bdf8; margin-bottom:8px;">✅ تم الحجز مع كابتن ${data.barber}</h2><p style="color:#f1f5f9; font-size:15px;">رقم دورك: <strong style="color:#FFFFFF; font-size:19px;">#${data.queueNumber}</strong> | الموعد: <strong style="color:#FFFFFF;">${data.formattedTime}</strong></p><div class="quote-box">"لو عجبك تعاملنا اتكلم عننا، ولو في مشكلة اتواصل معانا.. بنحبكو في الله يا رجالة ❤️"</div><button type="button" class="cta-btn" style="padding:11px;" onclick="closeModal()">حبيبي يا مستر بوجي 🤝</button>`);
+                    document.getElementById('bookingForm').reset();
+                } else { showModal(`<h3 style="color:#F8FAFC;">⚠️ تنبيه</h3><p style="margin:15px 0;">${data.message}</p><button type="button" class="cta-btn" style="padding:10px;" onclick="closeModal()">حسناً</button>`); }
+            })
+            .catch(() => { btn.innerText = '⚡ احجز دورك الآن'; btn.disabled = false; showModal(`<h3 style="color:#ef4444;">❌ خطأ</h3><p style="margin:15px 0;">تأكد من تشغيل السيرفر</p><button type="button" class="cta-btn" style="padding:10px;" onclick="closeModal()">إغلاق</button>`); });
+        });
+
+        function openAdminModal() {
+            showModal(`<h3 style="color:#F8FAFC; margin-bottom:12px;">🔐 دخول المشرف</h3><input type="password" id="passIn" placeholder="أدخل الرقم السري المخفي" autocomplete="off" style="margin-bottom:14px; text-align:center;"><div style="display:flex; gap:10px;"><button type="button" class="cta-btn" style="padding:10px; margin:0;" onclick="loginAdmin()">دخول</button><button type="button" class="nav-btn" style="padding:10px 18px;" onclick="closeModal()">إلغاء</button></div>`);
+        }
+
+        async function loginAdmin() {
+            const password = document.getElementById('passIn').value;
+            const res = await fetch('/api/admin/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+            const data = await res.json();
+            if (data.success) {
+                window.adminPass = password; closeModal();
+                document.getElementById('client-card').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderBookings(data.bookings);
+            } else { alert('❌ الرقم السري غير صحيح'); }
+        }
+
+        function closeAdmin() { document.getElementById('admin-panel').style.display = 'none'; document.getElementById('client-card').style.display = 'block'; }
+
+        function renderBookings(list) {
+            const box = document.getElementById('bookings-list');
+            box.innerHTML = list.length === 0 ? '<p style="text-align:center; color:#94a3b8;">لا توجد حجوزات حالياً.</p>' : list.map(b => `<div class="b-row"><div><strong style="color:#FFFFFF;">${b.name}</strong> ⬅️ <span style="color:#38bdf8; font-weight:bold;">كابتن ${b.barber}</span><br><small style="color:#cbd5e1;">${b.service} | الموعد: ${new Date(b.time).toLocaleTimeString('ar-EG', {timeZone:'Africa/Cairo', hour:'2-digit', minute:'2-digit'})} | ${b.status === 'pending' ? '⏳ منتظر' : b.status === 'arrived' ? '✅ حضر' : '❌ ملغي'}</small></div>${b.status === 'pending' ? `<div style="display:flex; gap:6px;"><button type="button" class="btn-ok" onclick="updateStatus(${b.id}, 'arrived')">حضر</button><button type="button" class="btn-no" onclick="updateStatus(${b.id}, 'cancelled')">إلغاء</button></div>` : ''}</div>`).join('');
+        }
+
+        async function updateStatus(id, status) {
+            const res = await fetch('/api/admin/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: window.adminPass, id, status }) });
+            const data = await res.json();
+            if (data.success) renderBookings(data.bookings);
+        }
+    </script>
+</body>
+</html>
