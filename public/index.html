@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالون مستر بوجي | MR. BOGI VIP</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; --gold-bright: #FFD700; --gold-glow: rgba(255, 215, 0, 0.35); --glass: rgba(14, 14, 18, 0.88); --border: rgba(212, 175, 55, 0.45); }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Cairo', sans-serif; background: radial-gradient(circle at top, rgba(15, 15, 20, 0.72), rgba(5, 5, 8, 0.94)), url('bg.png') no-repeat center center fixed; background-size: cover; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 18px; }
+        .navbar { width: 100%; max-width: 480px; display: flex; justify-content: space-between; align-items: center; background: rgba(18, 18, 24, 0.85); border: 1px solid var(--border); border-radius: 50px; padding: 8px 16px; margin-bottom: 18px; backdrop-filter: blur(12px); }
+        .status-pill { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #10b981; }
+        .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; animation: blink 1.4s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 0.4; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.25); } }
+        .nav-actions { display: flex; gap: 8px; }
+        .nav-btn { background: rgba(212, 175, 55, 0.12); color: var(--gold-bright); border: 1px solid var(--gold); padding: 6px 13px; border-radius: 25px; font-family: 'Cairo'; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.25s; }
+        .nav-btn:hover { background: var(--gold-bright); color: #000; box-shadow: 0 0 15px var(--gold-glow); }
+        button:active, .srv-card:active, .barber-card:active { transform: scale(0.95) !important; }
+        .studio-card { width: 100%; max-width: 480px; background: var(--glass); border: 1.5px solid var(--border); border-radius: 28px; padding: 26px 22px; backdrop-filter: blur(18px); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9); }
+        .brand-header { text-align: center; margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 14px; }
+        .brand-badge { display: inline-block; font-size: 11px; letter-spacing: 2px; color: var(--gold-bright); background: rgba(212, 175, 55, 0.15); padding: 4px 12px; border-radius: 20px; margin-bottom: 6px; font-weight: 800; }
+        .brand-title { font-size: 30px; font-weight: 900; background: linear-gradient(135deg, #FFF3B0, #FFD700, #B8860B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-sub { font-size: 13px; color: #94a3b8; margin-top: 3px; }
+        .section-label { font-size: 13px; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px; display: flex; justify-content: space-between; }
+        /* اختيار الحلاق */
+        .barbers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .barber-card { background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 12px; text-align: center; cursor: pointer; transition: 0.25s; }
+        .barber-card:hover { border-color: var(--gold); }
+        .barber-card.active { background: linear-gradient(135deg, #FFD700, #D4AF37); color: #000; border-color: #FFD700; box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3); }
+        .barber-card.active .b-role { color: #1e293b; }
+        .b-avatar { font-size: 26px; display: block; margin-bottom: 3px; }
+        .b-name { font-size: 16px; font-weight: 900; }
+        .b-role { font-size: 11px; color: #94a3b8; font-weight: 700; }
+        /* الخدمات */
+        .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .srv-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 12px; text-align: right; cursor: pointer; transition: 0.25s; }
+        .srv-card:hover { border-color: var(--gold); }
+        .srv-card.active { background: linear-gradient(145deg, rgba(255, 215, 0, 0.22), rgba(184, 134, 11, 0.15)); border: 1.5px solid var(--gold-bright); }
+        .srv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .srv-tag { font-size: 10px; background: var(--gold-bright); color: #000; padding: 2px 7px; border-radius: 10px; font-weight: 900; }
+        .srv-name { font-size: 14px; font-weight: 800; color: #fff; }
+        .srv-desc { font-size: 11px; color: #94a3b8; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 700; }
+        input { width: 100%; padding: 12px 15px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(10, 10, 14, 0.9); color: #fff; font-family: 'Cairo'; font-size: 15px; transition: 0.3s; }
+        input:focus { outline: none; border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15); }
+        .cta-btn { width: 100%; padding: 15px; margin-top: 6px; border: none; border-radius: 16px; background: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #AA771C 100%); color: #000; font-family: 'Cairo'; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4); transition: 0.3s; }
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(10px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-card { background: #111116; border: 1.5px solid var(--gold); border-radius: 24px; padding: 26px; width: 100%; max-width: 410px; text-align: center; box-shadow: 0 0 50px rgba(212, 175, 55, 0.25); animation: zoomIn 0.25s ease; }
+        @keyframes zoomIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .quote-box { font-family: 'Amiri', serif; font-size: 21px; line-height: 1.7; color: var(--gold-bright); margin: 15px 0; padding: 14px; background: rgba(255, 215, 0, 0.07); border-radius: 14px; border: 1px dashed rgba(255, 215, 0, 0.4); }
+        #admin-panel { display: none; width: 100%; max-width: 480px; background: var(--glass); border: 1.5px solid var(--gold); border-radius: 24px; padding: 22px; backdrop-filter: blur(18px); }
+        .b-row { background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.25); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-ok { background: #10b981; color: #fff; border: none; padding: 7px 12px; border-radius: 9px; cursor: pointer; font-family: 'Cairo'; font-weight: bold; }
+        .btn-no { background: #ef4444; color: #fff; border: none; padding: 7px 12px; border-radius: 9px; cursor: pointer; font-family: 'Cairo'; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="status-pill"><span class="dot"></span>OPEN NOW</div>
+        <div class="nav-actions">
+            <button type="button" class="nav-btn" onclick="openQR()">📲 الباركود والرابط</button>
+            <button type="button" class="nav-btn" onclick="openAdminModal()">🔐 الإدارة</button>
+        </div>
+    </nav>
+
+    <main class="studio-card" id="client-card">
+        <header class="brand-header">
+            <span class="brand-badge">👑 LUXURY BARBER LOUNGE</span>
+            <h1 class="brand-title">صالون مستر بوجي</h1>
+            <p class="brand-sub">اختر الحلاق المفضل لديك واحجز دورك بضغطة زر ✂️</p>
+        </header>
+
+        <form id="bookingForm">
+            <div class="section-label"><span>👨‍🎨 اختر الحلاق</span><span style="font-size:11px; color:#94a3b8;">يصله إشعار فوري</span></div>
+            <input type="hidden" id="barberName" value="بوجي">
+            <div class="barbers-grid">
+                <div class="barber-card active" onclick="pickBarber(this, 'بوجي')">
+                    <span class="b-avatar">👑</span>
+                    <div class="b-name">كابتن بوجي</div>
+                    <div class="b-role">ماستر ستايلست</div>
+                </div>
+                <div class="barber-card" onclick="pickBarber(this, 'معتز')">
+                    <span class="b-avatar">✂️</span>
+                    <div class="b-name">كابتن معتز</div>
+                    <div class="b-role">خبير قص وتدريج</div>
+                </div>
+            </div>
+
+            <div class="field"><label>👤 اسمك الكريم</label><input type="text" id="clientName" placeholder="اكتب اسمك هنا..." required></div>
+            <div class="field"><label>📱 رقم الواتساب (لإرسال إشعار دورك)</label><input type="tel" id="clientPhone" placeholder="010xxxxxxxx" required></div>
+
+            <div class="section-label"><span>💈 اختر الخدمة</span></div>
+            <input type="hidden" id="serviceType" value="باكدج VIP (شعر + دقن + ماسك) 👑">
+            <div class="services-grid">
+                <div class="srv-card" onclick="pickSrv(this, 'حلاقة شعر كلاسيك/مودرن ✂️')"><div class="srv-top"><span>✂️</span></div><div class="srv-name">حلاقة شعر</div><div class="srv-desc">قص وتدريج احترافي</div></div>
+                <div class="srv-card" onclick="pickSrv(this, 'تحديد دقن واستشوار 🪒')"><div class="srv-top"><span>🪒</span></div><div class="srv-name">تحديد دقن</div><div class="srv-desc">رسم وتنعيم بالبخار</div></div>
+                <div class="srv-card active" onclick="pickSrv(this, 'باكدج VIP (شعر + دقن + ماسك) 👑')"><div class="srv-top"><span>👑</span><span class="srv-tag">الأكثر طلباً</span></div><div class="srv-name">باكدج VIP</div><div class="srv-desc">شعر + دقن + تنظيف بشرة</div></div>
+                <div class="srv-card" onclick="pickSrv(this, 'عناية بالبشرة وبروتين ✨')"><div class="srv-top"><span>✨</span></div><div class="srv-name">عناية وبشرة</div><div class="srv-desc">ماسك ذهبي واستشوار</div></div>
+            </div>
+
+            <button type="submit" class="cta-btn" id="submitBtn">⚡ احجز دورك الآن</button>
+        </form>
+    </main>
+
+    <section id="admin-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="color:var(--gold-bright); font-size:18px;">👑 إدارة حجوزات الصالون</h2>
+            <button type="button" class="nav-btn" onclick="closeAdmin()">رجوع</button>
+        </div>
+        <div id="bookings-list"></div>
+    </section>
+
+    <div class="modal-bg" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+    <script>
+        function showModal(html) { document.getElementById('modalBody').innerHTML = html; document.getElementById('modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        function pickBarber(el, name) { document.querySelectorAll('.barber-card').forEach(c => c.classList.remove('active')); el.classList.add('active'); document.getElementById('barberName').value = name; }
+        function pickSrv(el, name) { document.querySelectorAll('.srv-card').forEach(c => c.classList.remove('active')); el.classList.add('active'); document.getElementById('serviceType').value = name; }
+
+        async function openQR() {
+            const url = window.location.origin;
+            showModal(`
+                <h3 style="color:#FFD700; margin-bottom:8px;">📲 باركود ورابط صالون مستر بوجي</h3>
+                <div id="qrCanvas" style="background:#fff; padding:12px; border-radius:16px; display:inline-block; margin:10px 0; color:#000; font-weight:bold;">⏳ جاري التوليد...</div>
+                <p style="color:#FFD700; font-size:12px; word-break:break-all; margin:8px 0; direction:ltr;">${url}</p>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+                    <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText('${url}'); alert('✅ تم نسخ الرابط!')">📋 نسخ الرابط</button>
+                    <button type="button" class="cta-btn" style="padding:8px 20px; width:auto; margin:0; font-size:14px;" onclick="closeModal()">إغلاق</button>
+                </div>
+            `);
+            const res = await fetch('/api/qr?url=' + encodeURIComponent(url));
+            const data = await res.json();
+            document.getElementById("qrCanvas").innerHTML = `<img src="${data.qr}" style="display:block; width:190px; height:190px;">`;
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const service = document.getElementById('serviceType').value;
+            const barber = document.getElementById('barberName').value;
+            btn.innerText = '⏳ جاري تأكيد دورك...'; btn.disabled = true;
+
+            fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, service, barber }) })
+            .then(res => res.json())
+            .then(data => {
+                btn.innerText = '⚡ احجز دورك الآن'; btn.disabled = false;
+                if (data.success) {
+                    showModal(`<h2 style="color:#10b981; margin-bottom:8px;">✅ تم الحجز مع كابتن ${data.barber}</h2><p style="color:#f1f5f9; font-size:15px;">رقم دورك: <strong style="color:#FFD700; font-size:19px;">#${data.queueNumber}</strong> | الموعد: <strong style="color:#FFD700;">${data.formattedTime}</strong></p><div class="quote-box">"لو عجبك تعاملنا اتكلم عننا، ولو في مشكلة اتواصل معانا.. بنحبكو في الله يا رجالة ❤️"</div><button type="button" class="cta-btn" style="padding:11px;" onclick="closeModal()">حبيبي يا مستر بوجي 🤝</button>`);
+                    document.getElementById('bookingForm').reset();
+                } else { showModal(`<h3 style="color:#FFD700;">⚠️ تنبيه</h3><p style="margin:15px 0;">${data.message}</p><button type="button" class="cta-btn" style="padding:10px;" onclick="closeModal()">حسناً</button>`); }
+            })
+            .catch(() => { btn.innerText = '⚡ احجز دورك الآن'; btn.disabled = false; showModal(`<h3 style="color:#ef4444;">❌ خطأ</h3><p style="margin:15px 0;">تأكد من تشغيل السيرفر</p><button type="button" class="cta-btn" style="padding:10px;" onclick="closeModal()">إغلاق</button>`); });
+        });
+
+        function openAdminModal() {
+            showModal(`<h3 style="color:#FFD700; margin-bottom:12px;">🔐 دخول المشرف</h3><input type="password" id="passIn" placeholder="أدخل الرقم السري المخفي" autocomplete="off" style="margin-bottom:14px; text-align:center;"><div style="display:flex; gap:10px;"><button type="button" class="cta-btn" style="padding:10px; margin:0;" onclick="loginAdmin()">دخول</button><button type="button" class="nav-btn" style="padding:10px 18px;" onclick="closeModal()">إلغاء</button></div>`);
+        }
+
+        async function loginAdmin() {
+            const password = document.getElementById('passIn').value;
+            const res = await fetch('/api/admin/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+            const data = await res.json();
+            if (data.success) {
+                window.adminPass = password; closeModal();
+                document.getElementById('client-card').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderBookings(data.bookings);
+            } else { alert('❌ الرقم السري غير صحيح'); }
+        }
+
+        function closeAdmin() { document.getElementById('admin-panel').style.display = 'none'; document.getElementById('client-card').style.display = 'block'; }
+
+        function renderBookings(list) {
+            const box = document.getElementById('bookings-list');
+            box.innerHTML = list.length === 0 ? '<p style="text-align:center; color:#94a3b8;">لا توجد حجوزات حالياً.</p>' : list.map(b => `<div class="b-row"><div><strong style="color:#FFD700;">${b.name}</strong> ⬅️ <span style="color:#38bdf8; font-weight:bold;">كابتن ${b.barber}</span><br><small style="color:#cbd5e1;">${b.service} | الموعد: ${new Date(b.time).toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'})} | ${b.status === 'pending' ? '⏳ منتظر' : b.status === 'arrived' ? '✅ حضر' : '❌ ملغي'}</small></div>${b.status === 'pending' ? `<div style="display:flex; gap:6px;"><button type="button" class="btn-ok" onclick="updateStatus(${b.id}, 'arrived')">حضر</button><button type="button" class="btn-no" onclick="updateStatus(${b.id}, 'cancelled')">إلغاء</button></div>` : ''}</div>`).join('');
+        }
+async function updateStatus(id, status) {
+            const res = await fetch('/api/admin/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: window.adminPass, id, status }) });
+            const data = await res.json();
+            if (data.success) renderBookings(data.bookings);
+        }
+    </script>
+</body>
+</html>
