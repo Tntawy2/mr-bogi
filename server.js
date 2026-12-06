@@ -3,7 +3,6 @@ const cors = require('cors');
 const schedule = require('node-schedule');
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const pino = require('pino');
-const qrcode = require('qrcode-terminal');
 const path = require('path');
 const QRCode = require('qrcode');
 
@@ -12,15 +11,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// أرقام الحلاقين والرقم السري للإدارة
 const BARBERS = {
     'معتز': '201002374825@s.whatsapp.net',
     'بوجي': '201007406310@s.whatsapp.net'
 };
-const ADMIN_PASSWORD = '1234'; // الرقم السري السري للإدارة
+const ADMIN_PASSWORD = '1234';
 
 let sock;
 let isWhatsAppReady = false;
+let latestQR = '';
 
 async function connectToWhatsApp() {
     const { state, saveCreds } = await useMultiFileAuthState('baileys_auth');
@@ -28,23 +27,47 @@ async function connectToWhatsApp() {
     sock.ev.on('creds.update', saveCreds);
     sock.ev.on('connection.update', (update) => {
         const { connection, lastDisconnect, qr } = update;
-        if (qr) { console.log('\n📱 امسح هذا الباركود من واتساب الصالون:'); qrcode.generate(qr, { small: true }); }
+        if (qr) {
+            latestQR = qr;
+            console.log('📱 باركود الواتساب جاهز الآن على رابط: /whatsapp-qr');
+        }
         if (connection === 'close') {
             isWhatsAppReady = false;
             if (lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut) connectToWhatsApp();
         } else if (connection === 'open') {
             isWhatsAppReady = true;
-            console.log('\n✅ تم ربط واتساب صالون مستر بوجي بنجاح!\n');
+            latestQR = '';
+            console.log('✅ تم ربط واتساب صالون مستر بوجي بنجاح!');
         }
     });
 }
 connectToWhatsApp();
 
+app.get('/whatsapp-qr', async (req, res) => {
+    if (isWhatsAppReady) {
+        return res.send('<h1 style="text-align:center; color:green; font-family:sans-serif; margin-top:60px;">✅ واتساب صالون مستر بوجي مربوط وشغال بنجاح!</h1>');
+    }
+    if (!latestQR) {
+        return res.send('<h2 style="text-align:center; font-family:sans-serif; margin-top:60px;">⏳ جاري تجهيز الباركود... حدّث الصفحة بعد 3 ثواني</h2><script>setTimeout(()=>location.reload(), 3000)</script>');
+    }
+    const qrImage = await QRCode.toDataURL(latestQR, { width: 300, margin: 2 });
+    res.send(`
+        <div style="text-align:center; font-family:sans-serif; background:#111; color:#FFD700; min-height:100vh; padding-top:50px;">
+            <h2>📲 امسح باركود الواتساب لربط صالون مستر بوجي</h2>
+            <div style="background:#fff; padding:15px; display:inline-block; border-radius:16px; margin:20px 0;">
+                <img src="${qrImage}" width="280" height="280" />
+            </div>
+            <p style="color:#ccc;">افتح واتساب > الأجهزة المرتبطة > ربط جهاز (تتحدث الصفحة تلقائياً كل 15 ثانية)</p>
+            <script>setTimeout(()=>location.reload(), 15000)</script>
+        </div>
+    `);
+});
+
 let bookings = [];
 
 app.post('/api/book', async (req, res) => {
     try {
-        if (!isWhatsAppReady) return res.json({ success: false, message: 'يرجى مسح باركود الواتساب في السيرفر أولاً.' });
+        if (!isWhatsAppReady) return res.json({ success: false, message: 'يرجى ربط الواتساب أولاً من رابط /whatsapp-qr' });
 
         const { name, phone, service, barber } = req.body;
         const selectedBarber = BARBERS[barber] ? barber : 'بوجي';
@@ -54,7 +77,6 @@ app.post('/api/book', async (req, res) => {
         if (cleanPhone.startsWith('0')) cleanPhone = '2' + cleanPhone;
         const clientWhatsApp = `${cleanPhone}@s.whatsapp.net`;
 
-        // حساب الدور لكل حلاق على حدة
         const now = new Date();
         const barberQueue = bookings.filter(b => b.barber === selectedBarber && b.status === 'pending' && b.time > now);
         const bookingDate = barberQueue.length === 0
@@ -68,17 +90,14 @@ app.post('/api/book', async (req, res) => {
 
         bookings.push({ id: bookingId, name, phone: clientWhatsApp, service, barber: selectedBarber, time: bookingDate, status: 'pending' });
 
-        // 1. رسالة فورية للحلاق المختار (معتز أو بوجي)
         await sock.sendMessage(barberWhatsApp, {
             text: `🔥✂️ *جالك زبون يا ريس عايزين نشتغل بقى!*\n\n👨‍🎨 الحلاق المختار: *${selectedBarber}*\n👤 اسم الزبون: *${name}*\n💈 الخدمة: ${service}\n🔢 دوره عندك: *#${queueNumber}*\n⏰ الموعد المتوقع: *${formattedTime}*\n📱 رقم الزبون: ${phone}\n\n✅ لتأكيد حضور الزبون:\n${domainUrl}/api/checkin/${bookingId}`
         });
 
-        // 2. رسالة تأكيد للزبون
         await sock.sendMessage(clientWhatsApp, {
             text: `أهلاً بك يا *${name}* في *صالون مستر بوجي* ✂️\nتم حجز دورك مع الكابتن *${selectedBarber}* بنجاح!\n🔢 رقم دورك: *#${queueNumber}*\n⏰ موعدك المتوقع: *${formattedTime}*\n\n✨ _لو عجبك تعاملنا اتكلم عننا، ولو في مشكلة اتواصل معانا.. بنحبكو في الله يا رجالة_ ❤️`
         });
 
-        // 3. تنبيه عند حلول الموعد + إلغاء تلقائي بعد 10 دقائق
         schedule.scheduleJob(bookingDate, async function() {
             const current = bookings.find(b => b.id === bookingId);
             if (!current || current.status !== 'pending') return;
@@ -95,7 +114,6 @@ app.post('/api/book', async (req, res) => {
 
         res.json({ success: true, queueNumber, formattedTime, barber: selectedBarber });
     } catch (error) {
-        console.error(error);
         res.status(500).json({ success: false, message: 'حدث خطأ أثناء الحجز.' });
     }
 });
