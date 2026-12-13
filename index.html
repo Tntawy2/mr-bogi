@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR. BOGI | صالون عم بوجي</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0c;color:#fff;font-family:'Cairo',sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.12) 0%,rgba(11,11,12,.75) 58%,#0b0b0c 88%),url('bg.jpg') center top/contain no-repeat #0b0b0c;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 24px 36px;z-index:99}
+@media(max-width:768px){#splash{background-size:cover;background-position:center 15%}}
+.s-crest{width:140px;height:140px;margin-bottom:8px;filter:drop-shadow(0 10px 25px #000);cursor:pointer}
+.s-h{font-size:26px;font-weight:900;text-align:center;line-height:1.3;margin-bottom:6px}
+.s-h span{color:#f5b82e}
+.s-p{color:#b5b5b5;font-size:13px;text-align:center;margin-bottom:20px}
+.s-btn{width:100%;max-width:380px;padding:15px;background:linear-gradient(90deg,#f5b82e,#d99b16);color:#0b0b0c;border:none;border-radius:14px;font-size:17px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 25px rgba(245,184,46,.35)}
+
+.app-wrap{width:100%;max-width:440px;padding:18px 16px 35px;display:none}
+.top-header{position:relative;text-align:center;margin-bottom:16px}
+.adm-btn{position:absolute;top:0;left:0;width:36px;height:36px;border-radius:10px;background:#161618;border:1px solid #2c2c30;color:#f5b82e;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.top-crest{width:82px;height:82px;margin:0 auto 4px;display:block;filter:drop-shadow(0 5px 15px rgba(245,184,46,.4))}
+.top-header h2{font-size:22px;font-weight:900;color:#fff}
+.top-header h2 span{color:#f5b82e}
+
+.yellow-banner{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#f8c332 0%,#e09f14 100%);
+  color:#0b0b0c;border-radius:20px;padding:16px 15px;margin-bottom:20px;
+  box-shadow:0 12px 30px rgba(245,184,46,.22);
+}
+.yellow-banner::after{
+  content:"MB";position:absolute;left:-8px;bottom:-22px;font-family:Georgia,serif;
+  font-size:95px;font-weight:900;color:rgba(0,0,0,.09);pointer-events:none;
+}
+.yb-tag{display:inline-block;background:rgba(0,0,0,.15);padding:2px 10px;border-radius:20px;font-size:11px;font-weight:900;margin-bottom:5px}
+.yb-txt{font-size:14px;font-weight:900;line-height:1.55;position:relative;z-index:1}
+
+.sec-t{font-size:14px;font-weight:800;color:#e0e0e0;margin-bottom:10px;display:flex;justify-content:space-between}
+.sec-t small{color:#f5b82e;font-size:12px}
+
+.srv-row{display:flex;justify-content:space-between;gap:6px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.srv-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:66px}
+.srv-circle{
+  width:56px;height:56px;border-radius:50%;background:#161618;border:1.5px solid #2c2c30;
+  display:flex;align-items:center;justify-content:center;font-size:22px;transition:.25s;
+}
+.srv-item.on .srv-circle{background:#f5b82e;border-color:#fff2b2;box-shadow:0 0 18px rgba(245,184,46,.45);transform:translateY(-3px)}
+.srv-lbl{font-size:11.5px;font-weight:700;color:#aaa;text-align:center}
+.srv-item.on .srv-lbl{color:#f5b82e;font-weight:900}
+
+.barber-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.b-box{
+  background:#161618;border:1.5px solid #262629;border-radius:16px;padding:12px 14px;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.25s;
+}
+.b-box.on{border-color:#f5b82e;background:linear-gradient(90deg,rgba(245,184,46,.14),#161618)}
+.b-left{display:flex;align-items:center;gap:12px}
+.b-pic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#f5b82e,#9e6d08);color:#0b0b0c;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.b-det h4{font-size:15px;font-weight:800;color:#fff}
+.b-det p{font-size:11.5px;color:#9e9e9e}
+.b-badge{padding:5px 12px;border-radius:10px;font-size:12px;font-weight:800;background:#222226;color:#ccc}
+.b-box.on .b-badge{background:#f5b82e;color:#0b0b0c}
+
+.form-card{background:#161618;border:1px solid #262629;border-radius:18px;padding:16px}
+input{
+  width:100%;padding:13px 14px;margin-bottom:12px;border-radius:12px;border:1px solid #2c2c30;
+  background:#0e0e10;color:#fff;font-size:14px;font-family:'Cairo',sans-serif;
+}
+input:focus{outline:none;border-color:#f5b82e}
+.book-btn{
+  width:100%;padding:15px;background:linear-gradient(90deg,#f5b82e,#d99b16);color:#0b0b0c;
+  border:none;border-radius:14px;font-size:16px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;
+}
+.book-btn:disabled{background:#444;color:#888}
+#msg{margin-top:12px;text-align:center;font-weight:700;padding:10px;border-radius:10px;display:none;font-size:13px}
+.ok{background:rgba(25,135,84,.2);color:#75b798}.err{background:rgba(220,53,69,.2);color:#ea868f}
+
+#adminModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:none;justify-content:center;align-items:center;padding:16px}
+.adm-card{background:#161618;border:1.5px solid #f5b82e;border-radius:20px;padding:22px;width:100%;max-width:390px}
+.adm-row{display:flex;justify-content:space-between;align-items:center;background:#0e0e10;padding:10px;border-radius:10px;margin-bottom:8px}
+.del-b{background:#dc3545;color:#fff;border:none;padding:4px 10px;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif}
+</style>
+</head>
+<body>
+<div id="splash">
+  <svg class="s-crest" onclick="go()" viewBox="0 0 260 260">
+    <polygon points="130,8 218,44 252,130 218,216 130,252 42,216 8,130 42,44" fill="rgba(11,11,12,.92)" stroke="#f5b82e" stroke-width="5"/>
+    <circle cx="130" cy="130" r="88" fill="none" stroke="#f5b82e" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M106 54 L114 38 L130 50 L146 38 L154 54 Z" fill="#f5b82e"/>
+    <text x="112" y="158" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="96" fill="#f5b82e">M</text>
+    <text x="147" y="168" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="93" fill="#f5b82e" stroke="#0b0b0c" stroke-width="2">B</text>
+    <path d="M88 195 Q130 216 172 195 Q130 205 88 195 Z" fill="#f5b82e"/>
+  </svg>
+  <div class="s-h">احجز <span>موعد حلاقتك</span> في ثواني</div>
+  <div class="s-p">وداعاً للانتظار.. صالون عم بوجي ومعتز في خدمتك</div>
+  <button class="s-btn" onclick="go()">اتفضل يا ريس ✂️</button>
+</div>
+
+<div class="app-wrap" id="app">
+  <div class="top-header">
+    <button class="adm-btn" onclick="openAdmin()" title="إدارة الصالون">⚙️</button>
+    <!-- لوجو MB المزخرف والمدموج فوق صالون عم بوجي -->
+    <svg class="top-crest" viewBox="0 0 260 260">
+      <polygon points="130,8 218,44 252,130 218,216 130,252 42,216 8,130 42,44" fill="#161618" stroke="#f5b82e" stroke-width="6"/>
+      <circle cx="130" cy="130" r="88" fill="none" stroke="#f5b82e" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <path d="M106 54 L114 38 L130 50 L146 38 L154 54 Z" fill="#f5b82e"/>
+      <text x="112" y="158" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="96" fill="#f5b82e">M</text>
+      <text x="147" y="168" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="93" fill="#f5b82e" stroke="#161618" stroke-width="3">B</text>
+      <path d="M88 195 Q130 216 172 195 Q130 205 88 195 Z" fill="#f5b82e"/>
+    </svg>
+    <h2>صالون <span>عم بوجي</span></h2>
+  </div>
+
+  <!-- البطاقة الصفراء الفاخرة للأمثال -->
+  <div class="yellow-banner">
+    <div class="yb-tag">✂️ حكمة اليوم</div>
+    <div class="yb-txt" id="qBox"></div>
+  </div>
+
+  <form id="f">
+    <div class="sec-t"><span>اختر الخدمة</span><small>خدمات VIP</small></div>
+    <div class="srv-row">
+      <div class="srv-item on" onclick="pickSrv(this,'حلاقة شعر')"><div class="srv-circle">💇‍♂️</div><div class="srv-lbl">حلاقة شعر</div></div>
+      <div class="srv-item" onclick="pickSrv(this,'حلاقة ذقن')"><div class="srv-circle">🧔</div><div class="srv-lbl">تحديد ذقن</div></div>
+      <div class="srv-item" onclick="pickSrv(this,'باكيدج شعر + ذقن')"><div class="srv-circle">🔥</div><div class="srv-lbl">شعر + ذقن</div></div>
+      <div class="srv-item" onclick="pickSrv(this,'تنظيف بشرة')"><div class="srv-circle">✨</div><div class="srv-lbl">تنظيف بشرة</div></div>
+      <div class="srv-item" onclick="pickSrv(this,'استشوار وكرياتين')"><div class="srv-circle">👑</div><div class="srv-lbl">كرياتين</div></div>
+    </div>
+    <input type="hidden" id="s" value="حلاقة شعر">
+
+    <div class="sec-t"><span>اختر الحلاق</span><small>نخبة الصالون</small></div>
+    <div class="barber-list" id="barbersGrid"></div>
+    <input type="hidden" id="b" value="عم بوجي">
+
+    <div class="sec-t"><span>بيانات الحجز والموعد</span></div>
+    <div class="form-card">
+      <input type="text" id="n" placeholder="اسم العميل بالكامل" required>
+      <input type="tel" id="p" placeholder="رقم الواتساب (01xxxxxxxxx)" pattern="01[0-9]{9}" required>
+      <input type="datetime-local" id="t" required>
+      <button type="submit" class="book-btn" id="btn">تأكيد الحجز الآن ✂️</button>
+    </div>
+  </form>
+  <div id="msg"></div>
+</div>
+
+<div id="adminModal">
+  <div class="adm-card">
+    <h3 style="color:#f5b82e;text-align:center;margin-bottom:14px">👑 إدارة الحلاقين</h3>
+    <input type="text" id="newBarberName" placeholder="اسم الحلاق الجديد">
+    <input type="tel" id="newBarberPhone" placeholder="رقم واتساب الحلاق (01xxxxxxxxx)">
+    <button onclick="addBarber()" style="width:100%;padding:11px;background:#f5b82e;color:#000;border:none;border-radius:10px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;margin-bottom:12px">+ إضافة حلاق</button>
+    <div id="adminList"></div>
+    <button onclick="document.getElementById('adminModal').style.display='none'" style="width:100%;padding:9px;background:#2c2c30;color:#fff;border:none;border-radius:10px;margin-top:6px;cursor:pointer">إغلاق</button>
+  </div>
+</div>
+
+<script>
+function go(){document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';}
+var defaultBarbers=[{name:"عم بوجي",phone:"01007406310"},{name:"معتز",phone:"01021128559"}];
+var barbers=JSON.parse(localStorage.getItem('bogi_barbers'))||defaultBarbers;
+
+function renderBarbers(){
+  var g=document.getElementById('barbersGrid'),al=document.getElementById('adminList');
+  g.innerHTML='';al.innerHTML='';
+  barbers.forEach(function(item,idx){
+    var on=idx===0?' on':'';
+    if(idx===0)document.getElementById('b').value=item.name;
+    var box=document.createElement('div');
+    box.className='b-box'+on;
+    box.innerHTML='<div class="b-left"><div class="b-pic">'+item.name[0]+'</div><div class="b-det"><h4>'+item.name+'</h4><p>Master Barber • ★ 5.0</p></div></div><div class="b-badge">'+(idx===0?'مُختار':'اختر')+'</div>';
+    box.onclick=function(){pickBarber(box,item.name);};
+    g.appendChild(box);
+
+    var row=document.createElement('div');
+    row.className='adm-row';
+    row.innerHTML='<span>'+item.name+' ('+item.phone+')</span>';
+    var del=document.createElement('button');
+    del.className='del-b';del.innerText='حذف';
+    del.onclick=function(){delBarber(idx);};
+    row.appendChild(del);
+    al.appendChild(row);
+  });
+}
+function pickBarber(el,val){
+  document.querySelectorAll('.b-box').forEach(function(c){c.classList.remove('on');c.querySelector('.b-badge').innerText='اختر';});
+  el.classList.add('on');el.querySelector('.b-badge').innerText='مُختار';document.getElementById('b').value=val;
+}
+function pickSrv(el,val){
+  document.querySelectorAll('.srv-item').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');document.getElementById('s').value=val;
+}
+function openAdmin(){
+  var pass=prompt("أدخل الرقم السري لإدارة الصالون:");
+  if(pass==="صلوحتي"){document.getElementById('adminModal').style.display='flex';}
+  else if(pass!==null){alert("الرقم السري غير صحيح!");}
+}
+function addBarber(){
+  var n=document.getElementById('newBarberName').value.trim(),p=document.getElementById('newBarberPhone').value.trim();
+  if(!n||!p)return alert("اكتب الاسم والرقم");
+  barbers.push({name:n,phone:p});localStorage.setItem('bogi_barbers',JSON.stringify(barbers));
+  document.getElementById('newBarberName').value='';document.getElementById('newBarberPhone').value='';
+  renderBarbers();
+}
+function delBarber(idx){
+  if(barbers.length<=1)return alert("يجب بقاء حلاق واحد على الأقل");
+  barbers.splice(idx,1);localStorage.setItem('bogi_barbers',JSON.stringify(barbers));renderBarbers();
+}
+renderBarbers();
+
+var q=["الحلاق الشاطر يطلعك عريس، والغشيم يخليك تلبس كاب لحد الصيف.","كرسي الحلاقة هو المكان الوحيد اللي بتسلم فيه دماغك لحد وإنت مبتسم.","التدريجة المظبوطة بتعدل المزاج أكتر من كوباية القهوة.","مفيش أخطر من حلاق سرحان وهو ماسك الموس.","لما الحلاق يقولك نعيماً وإنت لسه مش مستوعب عمل إيه في شعرك.","الفلوس بتروح وتيجي، إلا هيبة التدريجة لو باظت بتقعد شهر تفكرك.","كل المشاكل بتتحل، إلا غلطة المكنة على الزيرو ملهاش رجعة.","بص في المراية بعد ما تقوم من عند عم بوجي هتعرف قيمتك.","نص جمال الراجل في ثقته، والنص التاني في إيد حلاقه.","الحلاقة مش مجرد قص شعر، دي إعادة ضبط مصنع للهيبة.","الزبون اللي بيغير حلاقه زي اللي بيسيب بيته ويسكن في خيمة.","بعد الحلاقة بتحس إنك خفيت 5 كيلو وبقيت جاهز تفتح العالم.","لو الدنيا قفلت في وشك، روح احلق وهتلاقيها نورت تاني.","الصالون هو برلمان الرجالة، كل مشاكل الكوكب بتتحل فيه.","رشة الكولونيا بعد الحلاقة بتفوقك من غيبوبة الشغل.","الشعر بيطول تاني، بس الكرامة لو راحت في حلاقة وحشة بتتأثر.","مفيش راحة نفسية تضاهي إنك تلاقي الكرسي فاضي ومستنيك.","احلق عند اللي يقدرك، مش عند اللي يجرب فيك."];
+document.getElementById('qBox').innerText=q[Math.floor(Math.random()*q.length)];
+
+var SERVER_URL="https://trycloudflare.com";
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var btn=document.getElementById('btn'),msg=document.getElementById('msg');
+  btn.disabled=true;btn.innerText="جاري تأكيد الحجز...";msg.style.display="none";
+  var d=new Date(document.getElementById('t').value);
+  var eg=d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  var selectedObj=barbers.find(function(x){return x.name===document.getElementById('b').value;})||{phone:"01007406310"};
+  try{
+    var r=await fetch(SERVER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('n').value,phone:document.getElementById('p').value,barber:selectedObj.name,barberPhone:selectedObj.phone,service:document.getElementById('s').value,time:eg,timestamp:d.getTime()})});
+    if(r.ok){msg.className="ok";msg.style.display="block";msg.innerText="✅ تم تأكيد حجزك! وهنبعتلك تذكير على واتساب في ميعادك.";this.reset();}else{throw 1;}
+  }catch(x){msg.className="err";msg.style.display="block";msg.innerText="❌ السيرفر غير متصل، تأكد من تشغيل الموبايل المركون.";}
+  btn.disabled=false;btn.innerText="تأكيد الحجز الآن ✂️";
+});
+</script>
+</body>
+</html>
